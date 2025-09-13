@@ -1,0 +1,116 @@
+*{
+    box-sizing: border-box;
+}
+.all{
+    margin: 20px auto;
+    padding: 15px;
+    max-width: 800px;
+    background-color: #dbdbdb;
+    margin-top: 30px;
+    font-family: IBM Plex Sans;
+}
+.head{
+    background-color: #ffffff;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+}
+.c{
+    font-family: Noto Naskh Arabic;
+}
+.quiz{
+    font-family: Noto Naskh Arabic;
+    cursor: pointer;
+    margin: 10px;
+    padding: 10px;
+    font-size: 1.2em;
+    background-color: #ffffff;
+    direction: rtl;
+}
+.title{
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+.answer{
+    font-size: 1.1em;
+    font-weight: 500;
+    padding:15px;
+}
+.answer:not(:last-child) {
+    border-bottom: 1px solid #dfdfdf;
+}
+.answer [type="radio"]:checked+label{
+    color:#0075ff;
+}
+.btn{
+    display: flex;
+    justify-content: space-around;
+    padding: 5px;
+}
+.next,.back{
+    background-color: #0075ff;
+    /* background-image: linear-gradient(to right,#0075ff 80%,rgb(63, 73, 218)); */
+    width: 300px;
+    text-align: center;
+    padding: 20px;
+    color: #ffffff;
+    border: none;
+    font-size: 1.3em;
+    border-radius: 10px;
+    font-weight: bold;
+}
+.back{
+    background-color: #0075ff;
+    /* background-image: linear-gradient(to left,#0075ff 80%,rgb(63, 73, 218 )); */
+}
+.bullets{
+    display: flex;
+    justify-content: space-between;
+    background-color: #ffffff;
+    margin: 10px;
+    padding: 20px;
+    border-radius: 10px;
+}
+.bullets .spans{
+    display: flex;
+}
+.bullets .spans span{
+    margin-right: 2px;
+    border-radius: 50%;
+    background-color: #c7c7c7;
+    width: 20px;
+    height: 20px;
+}
+.bullets .spans .on{
+    background-color: #0075ff;
+    
+}
+.submit{
+    border: none;
+    padding: 20px;
+    background-color: #0075ff;
+    border-radius: 10px;
+    color: #ffffff;
+    width: 300px;
+    height: 70px;
+    font-size: 1.3em;
+    font-weight: bold;
+    text-align: center;
+}
+.result{
+    margin: 10px;
+    padding:10px;
+    text-align: center;
+}
+.result span{
+    font-size: 1.5em;
+    font-weight: 700;
+}
+.result .word{
+    color:#0075ff;
+    font-size: 1.7em;
+    font-weight: bold;
+}

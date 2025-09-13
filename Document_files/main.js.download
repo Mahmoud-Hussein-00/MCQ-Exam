@@ -1,0 +1,269 @@
+let count=document.querySelector(".count span");
+let spans=document.querySelector(".bullets .spans");
+let result_num=document.querySelector(".result .num");
+let quiz=document.querySelector(".quiz");
+// let next=document.querySelector(".next");
+// let back=document.querySelector(".back");
+let btn=document.querySelector(".btn");
+let bullet=document.querySelector(".bullets");
+let result=document.querySelector(".result");
+let time=document.querySelector(".time");
+
+let x=0;
+let right_answer=0;
+let countdownInt;
+
+function getQuestions(){
+    let request = new XMLHttpRequest;
+    request.open("GET","test.json",true);
+    request.send();
+    request.onreadystatechange=function(){
+        if(request.readyState===4 && request.status===200){
+            let js=JSON.parse(this.responseText)
+            // console.log(js);
+            bullets();
+            let co=js.length;
+            Qustions_Count(co);
+
+            let Qustions=js;
+            add_Qustions(Qustions[x],co);
+
+            countdown(5,co);
+
+            
+
+            n_b_show();
+            
+            
+
+
+            let next=document.querySelector(".next");
+            next.onclick=function(){
+                let right=js[x].right_answer;
+                move_Questions(right,co);
+                quiz.innerHTML="";
+                x++;
+                add_Qustions(Qustions[x],co);
+                show_submit(co);
+                click_submit(co);
+
+                clearInterval(countdownInt);
+                countdown(5,co);
+
+            // bullets();
+        }
+        
+
+            let back=document.querySelector(".back");
+            back.onclick=function(){
+
+                clearInterval(countdownInt);
+                countdown(5,co);
+
+                x--;
+                let right=js[x].right_answer;
+                move_Questions(right,co);
+            
+                quiz.innerHTML="";
+                add_Qustions(Qustions[x],co);
+                show_submit2(co);
+                click_submit(co);
+
+                
+                // bullets();
+            }
+
+
+            
+
+        
+        }
+        }
+        }
+getQuestions();
+
+function Qustions_Count(num){
+    count.innerHTML=num;
+    for(let i=0 ; i<num ; i++){
+        let span=document.createElement("span");
+        spans.appendChild(span);
+    }
+}
+
+
+function add_Qustions(obj,count){
+        if(x<count && x!==-1){  
+        let title=document.createElement("div");
+        title.classList="title";
+        let title_info=document.createTextNode(obj.title);
+        title.appendChild(title_info);
+        quiz.appendChild(title);
+
+        for(let i=1 ; i<=4 ; i++){
+            let answers=document.createElement("div");
+            answers.classList="answer";
+
+            let radio=document.createElement("input");
+            radio.type="radio";
+            radio.id=`answer_${i}`;
+            radio.name="questions";
+            radio.dataset.answer=obj[`answer_${i}`];
+
+            let label=document.createElement("label");
+            label.htmlFor=`answer_${i}`;
+            let label_info=document.createTextNode(obj[`answer_${i}`]);
+            label.appendChild(label_info);
+
+            answers.appendChild(radio);
+            answers.appendChild(label);
+            quiz.appendChild(answers);
+        }
+    } 
+}
+
+function move_Questions(r_Question,count){
+    let answer=document.getElementsByName("questions");
+    let choose;
+    for(let i=0 ; i<answer.length ; i++){
+        if(answer[i].checked){
+            choose=answer[i].dataset.answer;
+            bullets();
+        }
+    }
+    if(choose===r_Question){
+        right_answer++;
+    }
+}
+
+function bullets(){
+    let bullets_span=document.querySelectorAll(".bullets .spans span");
+    let arr=Array.from(bullets_span);
+    arr.forEach((span,index)=>{
+        if(x === index){
+            span.className="on";
+        }
+    });
+}
+
+function n_b_show(){
+        if(x<count || x!==-1){
+        let b=document.createElement("botton");
+        b.classList="back";
+        let t=document.createTextNode("Back");
+        b.appendChild(t);
+        btn.appendChild(b);
+        
+        let b1=document.createElement("botton");
+        b1.classList="next";
+        let t1=document.createTextNode("Next");
+        b1.appendChild(t1);
+        btn.appendChild(b1);
+        }
+    }
+
+
+function show_submit(count){
+    if(x===count){
+        quiz.innerHTML="";
+        let next=document.querySelector(".next");
+        next.innerHTML="";
+        next.style.cssText="width:5px; background-color:transparent;";
+
+        let bot=document.createElement("botton");
+        let tex=document.createTextNode("Submit");
+        bot.appendChild(tex);
+        bot.classList="submit";
+        btn.appendChild(bot);
+    }
+}
+
+
+function show_submit2(count){
+    if(x<count){
+        let sub=document.querySelector(".submit");
+        sub.remove();
+
+        let next=document.querySelector(".next");
+        next.innerHTML="Next";
+        next.style.cssText="width:300px; background-color:#0075ff;";
+    }
+}
+
+
+
+
+function click_submit(count){
+    if(x===count||x===-1){
+let sub=document.querySelector(".submit");
+    sub.onclick=function(){
+        quiz.remove();
+        let back=document.querySelector(".back");
+        back.remove();
+        let next=document.querySelector(".next");
+        next.remove();
+        sub.remove();
+        bullet.remove();
+
+
+        let s1=document.createElement("span");
+        s1.classList="word";
+        if(right_answer===count){
+            let tex1=document.createTextNode("Perfect");
+            s1.appendChild(tex1);
+    }
+    if(right_answer===(count-1)||right_answer===(count-2)){
+        let tex1=document.createTextNode("Very Good");
+        s1.appendChild(tex1);
+        s1.style.color="green";
+}
+if(right_answer===(count-3)){
+    let tex1=document.createTextNode("Good");
+    s1.appendChild(tex1);
+    s1.color.style="green";
+}
+if(right_answer===(count/2)||right_answer===(count/2)+1){
+let tex1=document.createTextNode("Bad");
+s1.appendChild(tex1);
+s1.style.color=red;
+}
+if(right_answer<(count/2)){
+let tex1=document.createTextNode("Bad");
+s1.appendChild(tex1);
+s1.style.color="red";
+}
+    result.appendChild(s1);
+
+    let s2=document.createElement("span");
+    s2.classList="ntiga";
+    let tex2=document.createTextNode(` Answer ${right_answer} From`);
+    s2.appendChild(tex2);
+    result.appendChild(s2);
+
+    let s3=document.createElement("span");
+    s3.classList="num";
+    let tex3=document.createTextNode(` ${count}`);
+    s3.appendChild(tex3);
+    result.appendChild(s3);
+    }}}
+
+
+    function countdown(duration,count){
+        if(x<count){
+            let min,sec;
+            countdownInt=setInterval(function(){
+                min=parseInt(duration / 60);
+                sec=parseInt(duration % 60);
+
+                min = min<10?`0${min}` : min;
+                sec = sec<10?`0${sec}` : sec;
+
+                time.innerHTML=`${min}:${sec}`;
+
+                if(--duration<0){
+                    clearInterval(countdownInt);
+                    let next=document.querySelector(".next");
+                    next.click();
+                }
+            },1000)
+        }
+    }

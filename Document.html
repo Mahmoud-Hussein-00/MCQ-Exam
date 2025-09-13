@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./Document_files/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./Document_files/css2" rel="stylesheet">
+<link href="./Document_files/css2(1)" rel="stylesheet">
+</head>
+<body>
+    
+    <div class="all">
+        
+        <div class="head">
+        <div class="category">Category : <span class="c">قصة</span></div>
+        <div class="count">Questions Count : <span>10</span></div>
+    </div>
+
+    <div class="quiz"><div class="title">أسند الخليفة ........... فتح الشام ومصر لعمرو بن العاص</div><div class="answer"><input type="radio" id="answer_1" name="questions" data-answer="عمر بن الخطاب"><label for="answer_1">عمر بن الخطاب</label></div><div class="answer"><input type="radio" id="answer_2" name="questions" data-answer="عثمان بن عفان"><label for="answer_2">عثمان بن عفان</label></div><div class="answer"><input type="radio" id="answer_3" name="questions" data-answer="معاوية"><label for="answer_3">معاوية</label></div><div class="answer"><input type="radio" id="answer_4" name="questions" data-answer="أبو بكر الصديق"><label for="answer_4">أبو بكر الصديق</label></div></div>
+
+    <div class="btn">
+
+    <!-- <button class="back">Back</button> -->
+    <!-- <button class="next">Next</button> -->
+    <!-- <button class="submit"></button>  -->
+    <botton class="back">Back</botton><botton class="next">Next</botton></div>
+
+        <div class="bullets">
+            <div class="spans">
+            <!--<span class="on"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span> -->
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="time">00:04</div>
+        </div>
+        
+        
+    <div class="result">
+        <!--<span class="word">Perfect</span> <span class="ntiga"> Answer 10 From</span> <span class="num">10</span>-->
+    </div>  
+
+    </div>
+    
+    <script src="./Document_files/test.json"></script>
+    <script src="./Document_files/main.js.download"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
